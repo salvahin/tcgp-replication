@@ -47,6 +47,14 @@
   },
   "deflation_direct_pp": -47.407407407407405,
   "same_outputs_direct_change_pp": 43.20987654320987,
+  "contrast_change": {
+   "diff_pp": 15.0,
+   "boot90": [
+    12.592592592592593,
+    17.40740740740741
+   ],
+   "note": "change in the TCGP-direct difference between the two evaluators, same saved outputs, problems resampled"
+  },
   "design": {
    "stdin_contract": "original run, stdin harness",
    "same_outputs_official": "the same saved outputs re-graded by the official evaluator (paired)",

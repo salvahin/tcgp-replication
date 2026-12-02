@@ -7,11 +7,15 @@ Access-2026-35607).
 The study compares twelve prompting conditions (direct prompting, three
 paraphrases of it, persona, few-shot, chain-of-thought, Plan-and-Solve,
 test-case-guided prompting, a contract-restatement control, a stacked recipe,
-and one round of execution-feedback repair) on nine current LLMs (plus Gemini-2.5-Flash as a validation-only model, see below), using
+and one round of execution-feedback repair) on nine current LLMs, using
 HumanEval and a difficulty-stratified 180-problem LiveCodeBench sample graded
 with the official LiveCodeBench evaluator. It also quantifies how much each
 evaluation-harness decision (input/output contract, extraction rule, hidden
 tests, timeouts, output caps, wording) moves the measured pass rate.
+
+A tenth model, Gemini-2.5-Flash, is included in the HumanEval analyses and in the
+leaderboard validation; it is excluded from the LiveCodeBench comparisons because
+its retained records mix two output caps.
 
 ## Reproduce the numbers, tables, and figures (no API keys)
 

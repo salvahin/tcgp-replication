@@ -52,8 +52,8 @@ def main():
     fig, ax = plt.subplots(figsize=(6.0, 3.4)); xs = list(range(R + 1))
     pk = lambda r, k: (out["pooled"].get(r) or out["pooled"].get(str(r)))[k]
     ax.plot(xs, [pk(r, "public") for r in xs], "s-", color="#3b6ea5", label="passes public tests (what the loop sees)")
-    ax.plot(xs, [pk(r, "hidden") for r in xs], "o-", color="#d1495b", label="passes all hidden tests (what it is judged by)")
-    ax.fill_between(xs, [pk(r, "hidden") for r in xs], [pk(r, "public") for r in xs], color="#d1495b", alpha=0.12, label="passes public but fails hidden")
+    ax.plot(xs, [pk(r, "hidden") for r in xs], "o-", color="#d1495b", label="passes the full suite (what it is judged by)")
+    ax.fill_between(xs, [pk(r, "hidden") for r in xs], [pk(r, "public") for r in xs], color="#d1495b", alpha=0.12, label="passes public but fails the full suite")
     ax.set_xticks(xs); ax.set_xticklabels(["initial"] + [f"round {r}" for r in xs[1:]]); ax.set_ylabel("share of problems (%)"); ax.set_ylim(75, 100)
     ax.legend(frameon=False, fontsize=8, loc="lower right"); ax.grid(axis="x")
     fig.tight_layout(); fig.savefig(Path(a.outdir) / "fig_rounds.pdf"); print("figure written")

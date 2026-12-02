@@ -34,7 +34,7 @@ def fig_harness(out, v4):
     po = B.get("public_only_inflation_pp") or {}
     if po: rows.append(("Public tests only vs hidden tests", sum(po.values()) / len(po), f"mean; {min(po.values()):.1f} to {max(po.values()):.1f}"))
     w = B.get("wording_lcb")
-    if w: rows.append(("Prompt wording (4 paraphrases,\npooled range)", w["pooled_range_pp"], f"max per model: {max(w['per_model_range_pp'].values()):.0f}"))
+    if w: rows.append(("Prompt wording (4 wordings,\npooled range)", w["pooled_range_pp"], f"max per model: {max(w['per_model_range_pp'].values()):.0f}"))
     cp = B.get("output_cap") or {}
     if cp: rows.append(("Output cap, 4k vs 12k tokens\n(reasoning models)", max(abs(v["diff_pp"]) for v in cp.values()), "both models"))
     cc = B.get("crosscheck")
@@ -80,7 +80,7 @@ def fig_wording(out, v4):
         ax.barh(yi, rng, color="#cfd8e3", height=0.6, zorder=1)
         ax.scatter([abs(g) for g in gains], [yi] * len(gains), color="#d1495b", s=18, zorder=2)
     ax.set_yticks(y); ax.set_yticklabels([DISP[m] for m in models]); ax.set_xlabel("percentage points")
-    ax.barh([], [], color="#cfd8e3", label="wording range (4 paraphrases of the same prompt)"); ax.scatter([], [], color="#d1495b", s=18, label="|recipe effect| vs. direct (6 recipes)")
+    ax.barh([], [], color="#cfd8e3", label="range over 4 wordings (original + 3 paraphrases)"); ax.scatter([], [], color="#d1495b", s=18, label="|recipe effect| vs. direct (6 recipes)")
     ax.legend(frameon=False, fontsize=8, loc="upper right"); ax.grid(axis="y")
     fig.tight_layout(); fig.savefig(out / "fig_wording_vs_recipes.pdf"); plt.close(fig)
 

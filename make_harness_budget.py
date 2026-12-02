@@ -35,6 +35,9 @@ out["contract"]["deflation_direct_pp"] = out["contract"]["stdin_contract"]["dire
 # paired: the same saved direct outputs under the two evaluators (identical material)
 ms = sorted({m for m, _ in v2}); qs = sorted(set.intersection(*[set(v2[(m, "direct")]) & set(resc[(m, "direct")]) for m in ms]))
 out["contract"]["same_outputs_direct_change_pp"] = 100 * sum(resc[(m, "direct")][q] - v2[(m, "direct")][q] for m in ms for q in qs) / (len(ms) * len(qs))
+d = [sum((v2[(m, "tcgp")][q] - v2[(m, "direct")][q]) - (resc[(m, "tcgp")][q] - resc[(m, "direct")][q]) for m in ms) for q in qs]
+n = len(ms) * len(qs); rb = random.Random(1); bs = sorted(100 * sum(d[rb.randrange(len(d))] for _ in d) / n for _ in range(10000))
+out["contract"]["contrast_change"] = {"diff_pp": 100 * sum(d) / n, "boot90": [bs[500], bs[9499]], "note": "change in the TCGP-direct difference between the two evaluators, same saved outputs, problems resampled"}
 out["contract"]["design"] = {"stdin_contract": "original run, stdin harness", "same_outputs_official": "the same saved outputs re-graded by the official evaluator (paired)", "official_fresh": "new run under the official contract (independent run)"}
 # 2. body extraction (archived runs vs complete-function runs, HumanEval, seed 42)
 be = {}
