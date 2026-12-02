@@ -27,7 +27,7 @@ def fig_harness(out, v4):
     be = B.get("body_extraction_humaneval") or {}
     if be:
         m = min(be, key=lambda k: be[k]["diff_pp"]); rows.append(("Function-body extraction with\nre-indentation (HumanEval)", abs(be[m]["diff_pp"]), f"{DISP.get(m, m).split('-')[0]}, between runs"))
-    rows.append(("Manufactured strategy effect\n(same outputs, two evaluators)", abs(c["stdin_contract"]["tcgp_vs_direct"]["diff_pp"]), "TCGP vs direct"))
+    rows.append(("TCGP advantage under stdin contract\n(absent on the same outputs, official)", abs(c["stdin_contract"]["tcgp_vs_direct"]["diff_pp"]), "TCGP vs direct"))
     ex = B.get("extraction_rule") or {}
     if ex:
         k = max(ex, key=lambda q: abs(ex[q]["delta_first_block_pp"])); rows.append(("Extraction rule, first vs last block", abs(ex[k]["delta_first_block_pp"]), LAB.get(k, k)))
